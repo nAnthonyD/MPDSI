@@ -62,9 +62,9 @@ $baseScanUrl = "{$scheme}://{$host}{$baseDir}/scan.php?id=";
             <div>
                 <?php if (is_admin()): ?>
                     <?php if ($showAll): ?>
-                        <a href="historique_qr.php" class="btn btn-secondary">Voir uniquement les miens</a>
+                        <a href="historiqueQRCodes.php" class="btn btn-secondary">Voir uniquement les miens</a>
                     <?php else: ?>
-                        <a href="historique_qr.php?all=1" class="btn btn-secondary">Voir tous les utilisateurs</a>
+                        <a href="historiqueQRCodes.php?all=1" class="btn btn-secondary">Voir tous les utilisateurs</a>
                     <?php endif; ?>
                 <?php endif; ?>
                 <a href="creer_qr.php" class="btn">+ Nouveau QR Code</a>

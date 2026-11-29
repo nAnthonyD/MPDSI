@@ -16,10 +16,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $postedContent = trim($_POST['content'] ?? '');
     $errors        = [];
 
-    if (mb_strlen($postedName) < 2 || mb_strlen($postedName) > 60) {
+    if (strlen($postedName) < 2 || strlen($postedName) > 60) {
         $errors[] = "Le nom du QR Code doit contenir entre 2 et 60 caractères.";
     }
-    if ($postedContent === '' || mb_strlen($postedContent) > 500) {
+    if ($postedContent === '' || strlen($postedContent) > 500) {
         $errors[] = "Le contenu (URL ou texte) est requis (500 caractères max).";
     }
 

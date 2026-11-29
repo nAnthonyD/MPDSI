@@ -8,15 +8,12 @@ $allUsers = load_json($file);
 
 $postedFullname = '';
 $postedEmail    = '';
-$postedPhone    = '';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $postedFullname = trim($_POST['fullname'] ?? '');
     $postedEmail    = strtolower(trim($_POST['email'] ?? ''));
-    $postedPhone    = trim($_POST['phone'] ?? '');
     $fullname       = $postedFullname;
     $email          = $postedEmail;
-    $phone          = $postedPhone;
     $password       = $_POST['password'] ?? '';
     $confirm        = $_POST['confirm_password'] ?? '';
     $role = $_POST['role'] ?? 'client';
@@ -28,9 +25,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     if (!validate_email($email)) {
         $errors[] = "L'adresse email est invalide.";
-    }
-    if (!validate_phone($phone)) {
-        $errors[] = "Le numéro de téléphone est invalide (8 à 15 chiffres).";
     }
     if ($password !== $confirm) {
         $errors[] = "Les mots de passe ne correspondent pas.";
@@ -49,7 +43,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             "password_auth" => password_hash($password, PASSWORD_DEFAULT),
             "plain_email"   => $email,
             "plain_name"    => $fullname,
-            "phone"         => $phone,
             "role"          => $role,
             "is_validated"  => false,
         ];
@@ -83,7 +76,8 @@ $isLoggedIn  = isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true;
 </head>
 <body>
     <div>
-        <form action="" method="POST" id="signupForm" class="auth-form">
+        <form action="" method="POST" id="signupForm" class="auth-form
+        ">
             <h2>Creer un compte</h2>
             <div class="form-group">
                 <label>Nom Complet</label>
@@ -92,16 +86,6 @@ $isLoggedIn  = isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true;
                 <div class="field-feedback">
                     <span class="field-error" id="error-fullname"></span>
                     <span class="signup-char-counter" id="counter-fullname"></span>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label>Téléphone</label>
-                <input type="tel" id="phone" name="phone" placeholder="06 12 34 56 78" required value="<?= htmlspecialchars($postedPhone, ENT_QUOTES) ?>" 
-                       pattern="^\+?[0-9\s\-]{8,15}$" title="Uniquement des chiffres, de 8 à 15 caractères" maxlength="15">
-                <div class="field-feedback">
-                    <span class="field-error" id="error-phone"></span>
-                    <span class="signup-char-counter" id="counter-phone"></span>
                 </div>
             </div>
 
@@ -145,6 +129,7 @@ $isLoggedIn  = isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true;
 
             <button type="submit">S'inscrire</button>
             <?= $message ?>
+            <a class="btn btn-secondary auth-switch" href="connect.php">Déjà un compte ? Se connecter</a>
 
         </form>
     </div>

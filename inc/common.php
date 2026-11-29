@@ -27,10 +27,6 @@ function validate_email(string $email): bool {
     return $email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
 }
 
-function validate_phone(string $phone): bool {
-    return $phone !== '' && preg_match('/^\+?[0-9\s\-]{8,15}$/', $phone);
-}
-
 function validate_password(string $password): bool {
     return strlen($password) >= 6;
 }
@@ -152,7 +148,7 @@ function require_login($role = null): void {
 function redirectByRole($role): void {
     switch ($role) {
         case 'admin':
-            header("Location: valider_comptes.php");
+            header("Location: validerComptes.php");
             break;
         default:
             header("Location: creerQRCode.php");

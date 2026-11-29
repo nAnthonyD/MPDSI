@@ -186,7 +186,8 @@ h2 {
 }
 
 .auth-form .form-group,
-.auth-form button[type="submit"] {
+.auth-form button[type="submit"],
+.auth-form .auth-switch {
     width: min(100%, 520px);
 }
 

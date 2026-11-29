@@ -1,0 +1,22 @@
+{
+    "4d02fdfe": {
+        "id": "4d02fdfe",
+        "user_id": "92d92e224d89ad63adb4f5a6ce0f812595fcfb0778a63437b36fef10028dd10d",
+        "name": "Test",
+        "content": "https://www.cyje.fr/",
+        "type": "url",
+        "created_at": "2026-11-29 18:40:25",
+        "uses": 0,
+        "last_used_at": null
+    },
+    "3f7db1bc": {
+        "id": "3f7db1bc",
+        "user_id": "f9eeaa4715460e79fca6bbd1257c5ed3f08e0148991b081aeef2fdf8bf1aff0a",
+        "name": "Test",
+        "content": "https://www.cyje.fr/",
+        "type": "url",
+        "created_at": "2026-11-29 22:24:53",
+        "uses": 1,
+        "last_used_at": "2026-11-29 22:26:38"
+    }
+}

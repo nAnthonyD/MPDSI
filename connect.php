@@ -65,7 +65,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <body>
     <div>
 
-        <form action="" method="POST" id="loginForm">
+        <form action="" method="POST" id="loginForm" class="auth-form">
             <h2>Se connecter</h2>
 
             <div class="form-group">
@@ -88,6 +88,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <button type="submit">Se connecter</button>
             <?= $message ?>
+            <a class="btn btn-secondary auth-switch" href="creerComptes.php">Créer un compte</a>
 
         </form>
     </div>

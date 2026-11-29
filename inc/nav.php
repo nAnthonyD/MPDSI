@@ -25,12 +25,12 @@ require_once __DIR__ . '/common.php';
             <?php if (is_admin()): ?>
                 <li class="nav-divider"></li>
                 <li>
-                    <a href="valider_comptes.php" class="<?= is_active_page('valider_comptes.php') ?>">
+                    <a href="validerComptes.php" class="<?= is_active_page('validerComptes.php') ?>">
                         Authentifier des comptes
                     </a>
                 </li>
                 <li>
-                    <a href="bannir_utilisateurs.php" class="<?= is_active_page('bannir_utilisateurs.php') ?>">
+                    <a href="bannirUtilisateurs.php" class="<?= is_active_page('bannirUtilisateurs.php') ?>">
                         Bannir des utilisateurs
                     </a>
                 </li>
