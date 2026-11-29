@@ -1,0 +1,10 @@
+{
+    "92d92e224d89ad63adb4f5a6ce0f812595fcfb0778a63437b36fef10028dd10d": {
+        "password_auth": "$2y$12$0FphA5xRiL8G.iz69aDgfemLPLvt5baIkkL7tAs.Ok4B7nIom3MHS",
+        "plain_email": "naaman@gmail.com",
+        "plain_name": "Naaman",
+        "phone": "121151515151",
+        "role": "client",
+        "is_validated": true
+    }
+}

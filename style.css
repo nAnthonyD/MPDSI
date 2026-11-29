@@ -1,0 +1,437 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@600;700&display=swap');
+
+:root {
+    --primary: #050D8A;
+    --primary-hover: #0915b5;
+    --primary-soft: rgba(5, 13, 138, 0.08);
+    --bg-page: #f5f7fb;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #dce1eb;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --success: #15803d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    font-family: "Open Sans", sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+}
+
+h1, h2, h3 {
+    font-family: "Poppins", sans-serif;
+    color: var(--primary);
+    margin-top: 0;
+}
+
+h2 {
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+
+/* --- Navbar (#050D8A) --- */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 7vh;
+    padding: 0.6rem 2rem;
+    background-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(5, 13, 138, 0.18);
+}
+
+.nav-logo {
+    height: 40px;
+    width: auto;
+    margin-right: 0.5rem;
+}
+
+.nav-brand a {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.nav-divider {
+    width: 1px;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.25);
+    margin: 0 0.25rem;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.95rem;
+}
+
+.badge-admin {
+    background-color: #ffffff;
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    margin-left: 0.35rem;
+    text-transform: uppercase;
+}
+
+.navbar .btn-logout {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.navbar .btn-logout:hover {
+    background-color: var(--danger);
+    border-color: var(--danger);
+}
+
+/* --- Layout principal das páginas internas --- */
+.container {
+    max-width: 960px;
+    margin: 2.5rem auto;
+    padding: 0 1.25rem;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-header h2 {
+    margin-bottom: 0;
+}
+
+/* --- Cartões e Formulários --- */
+.card-form {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem 2.25rem;
+    max-width: 720px;
+    margin: 0 auto;
+    box-shadow: 0 8px 24px rgba(5, 13, 138, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Use class="auth-form" apenas em login.php e cadastro.php (páginas sem navbar) */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 24px 16px;
+    gap: 8px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+    width: 100%;
+}
+
+.auth-form .form-group,
+.auth-form button[type="submit"] {
+    width: min(100%, 520px);
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.lined {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.lined .form-group {
+    flex: 1;
+    min-width: 0;
+}
+
+input {
+    padding: 13px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    width: 100%;
+    font: inherit;
+    font-size: 0.98rem;
+    background-color: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* --- Botões --- */
+button[type="submit"],
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    padding: 13px 20px;
+    font: inherit;
+    font-size: 0.98rem;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button[type="submit"]:hover,
+.btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.card-form button[type="submit"] {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 8px 14px;
+    font-size: 0.88rem;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-soft);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: #ffffff;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+/* --- Alertas --- */
+.msg-success,
+.msg-error {
+    max-width: 720px;
+    margin: 0 auto 1.25rem auto;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.msg-success {
+    background-color: #dcfce7;
+    color: var(--success);
+    border: 1px solid #86efac;
+}
+
+.msg-error {
+    background-color: #fee2e2;
+    color: var(--danger);
+    border: 1px solid #fca5a5;
+}
+
+/* --- Preview do QR Code --- */
+.qr-preview-box {
+    max-width: 720px;
+    margin: 1.75rem auto 0 auto;
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    text-align: center;
+    background-color: var(--bg-card);
+    box-shadow: 0 8px 24px rgba(5, 13, 138, 0.06);
+}
+
+#qrcode-output,
+#modalQrContainer {
+    display: flex;
+    justify-content: center;
+    margin: 1.25rem 0;
+}
+
+.qr-meta {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    word-break: break-all;
+    margin-bottom: 1.25rem;
+}
+
+/* --- Tabela de Histórico --- */
+.table-qr {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(5, 13, 138, 0.05);
+}
+
+.table-qr th,
+.table-qr td {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    font-size: 0.94rem;
+}
+
+.table-qr th {
+    background-color: var(--primary);
+    color: #ffffff;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.table-qr tr:last-child td {
+    border-bottom: none;
+}
+
+.table-qr tbody tr:hover {
+    background-color: #f8faff;
+}
+
+.cell-content {
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-muted);
+}
+
+.badge-uses {
+    display: inline-block;
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+}
+
+.cell-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+/* --- Modal --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+    min-width: 320px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 0.75rem 1rem;
+        gap: 0.5rem;
+    }
+
+    .lined {
+        flex-direction: column;
+        gap: 0;
+    }
+}
